@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     public GameObject joystick;
 
     private int currentStars = 0;
-    private int trapHits = 0; // Оставили старое имя переменной, чтобы не переделывать весь UI
+    private int trapHits = 0; // Оставила старое имя переменной, чтобы не переделывать весь UI
 
     public bool isGameOver = false;
 

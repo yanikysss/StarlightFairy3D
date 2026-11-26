@@ -3,10 +3,10 @@ using UnityEngine;
 public class TrapSpawner : MonoBehaviour
 {
     [Header("Настройки спавна")]
-    public GameObject trapPrefab; // Сюда перетащи префаб тучи
+    public GameObject trapPrefab;
     public float spawnInterval = 3f; // Раз в 3 секунды
     public int maxTraps = 5; // Максимум туч на арене одновременно
-    public PlanetBounds planetBounds; // Ссылка на границы сферы
+    public PlanetBounds planetBounds;
 
     private float timer;
     private int currentTrapCount = 0;
@@ -51,7 +51,6 @@ public class TrapSpawner : MonoBehaviour
         currentTrapCount++;
     }
 
-    // Этот метод можно вызывать, если туча уничтожилась (например, из FairyController)
     public void OnTrapDestroyed()
     {
         currentTrapCount--;

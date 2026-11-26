@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public Transform target; // Перетащите Фею
-    public float distance = 8f; // Расстояние от феи
-    public float height = 4f;   // Высота камеры
+    public Transform target;
+    public float distance = 8f;
+    public float height = 4f;
     public float smoothSpeed = 5f;
 
     void LateUpdate()
@@ -28,8 +28,6 @@ public class CameraFollow : MonoBehaviour
         // 5. Плавно двигаем камеру к этой точке
         transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
 
-        // 6. САМОЕ ГЛАВНОЕ: Камера смотрит на фею, 
-        // но её "верх" всегда направлен от центра шара (чтобы не переворачивалась)
         Quaternion targetRotation = Quaternion.LookRotation(target.position - transform.position, upDirection);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, smoothSpeed * Time.deltaTime);
     }

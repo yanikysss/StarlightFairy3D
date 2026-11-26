@@ -3,13 +3,11 @@ using UnityEngine.InputSystem;
 
 public class GyroInput : MonoBehaviour
 {
-    // Указываем полное имя, чтобы Unity не путалась между старым и новым Gyroscope
     private UnityEngine.InputSystem.Gyroscope gyro;
     private bool gyroEnabled = false;
 
     void Start()
     {
-        // Проверяем наличие гироскопа через новый Input System
         if (UnityEngine.InputSystem.Gyroscope.current != null)
         {
             InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);

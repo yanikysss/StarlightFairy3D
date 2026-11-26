@@ -87,7 +87,7 @@ public class FairyController3D : MonoBehaviour
         }
         else if (other.CompareTag("Trap"))
         {
-            GameManager.Instance.TakeDamage(); // ИЗМЕНЕНО ЗДЕСЬ
+            GameManager.Instance.TakeDamage();
 
             TrapSpawner spawner = FindFirstObjectByType<TrapSpawner>();
             if (spawner != null)

@@ -38,7 +38,7 @@ public class SpellProjectile : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameManager.Instance.TakeDamage(); // ИЗМЕНЕНО ЗДЕСЬ (теперь отнимает жизнь)
+            GameManager.Instance.TakeDamage();
             Destroy(gameObject);
         }
         else if (other.CompareTag("Tree"))

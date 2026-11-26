@@ -18,7 +18,7 @@ public class WitchAI : MonoBehaviour
     public float retreatTime = 2f;       // Сколько времени ведьма отступает
 
     [Header("Стрельба")]
-    public GameObject spellPrefab;       // Ссылка на префаб заклинания
+    public GameObject spellPrefab;
     public float shootCooldown = 2f;     // Как часто стреляет (в секундах)
     private float shootTimer;
 

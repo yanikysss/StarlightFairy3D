@@ -1,64 +1,47 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class StarPositioner : MonoBehaviour
 {
     public float planetRadius = 15.8f;
     public int numberOfStars = 20;
-    public float heightOffset = 0.5f; // Высота над поверхностью
+    public float heightOffset = 0.5f;
 
     void Start()
     {
-        // Удаляем старые звезды
+        // Принудительно 20
+        numberOfStars = 20;
+
+        // Удаляю старые звезды
         GameObject[] existingStars = GameObject.FindGameObjectsWithTag("Star");
         foreach (GameObject star in existingStars)
         {
             Destroy(star);
         }
 
-        List<Vector3> usedPositions = new List<Vector3>();
+        float goldenRatio = (1 + Mathf.Sqrt(5)) / 2;
 
         for (int i = 0; i < numberOfStars; i++)
         {
-            Vector3 spawnPosition = Vector3.zero;
-            bool validPosition = false;
-            int attempts = 0;
+            float inclination = Mathf.Acos(1 - 2 * (i + 0.5f) / numberOfStars);
+            float azimuth = 2 * Mathf.PI * i / goldenRatio;
 
-            // Пытаемся найти хорошую точку (не слишком близко к другим)
-            while (!validPosition && attempts < 100)
-            {
-                Vector3 randomDirection = Random.onUnitSphere;
-                spawnPosition = randomDirection * (planetRadius + heightOffset);
+            float x = Mathf.Sin(inclination) * Mathf.Cos(azimuth);
+            float y = Mathf.Sin(inclination) * Mathf.Sin(azimuth);
+            float z = Mathf.Cos(inclination);
 
-                validPosition = true;
-                // Проверяем, чтобы не было ближе 4 метров к другим звездам
-                foreach (Vector3 pos in usedPositions)
-                {
-                    if (Vector3.Distance(spawnPosition, pos) < 4f)
-                    {
-                        validPosition = false;
-                        break;
-                    }
-                }
-                attempts++;
-            }
+            Vector3 randomDirection = new Vector3(x, y, z);
+            Vector3 spawnPosition = randomDirection * (planetRadius + heightOffset);
 
-            usedPositions.Add(spawnPosition);
-
-            // Создаем сферу
             GameObject newStar = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            newStar.name = "GeneratedStar";
+            newStar.name = "GeneratedStar_" + i;
 
-            // Тег и триггер
             newStar.tag = "Star";
             SphereCollider col = newStar.GetComponent<SphereCollider>();
             col.isTrigger = true;
 
-            // Настраиваем внешний вид
             newStar.transform.position = spawnPosition;
-            newStar.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f); // Чуть меньше размер
+            newStar.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
 
-            // Делаем желтый материал
             Renderer rend = newStar.GetComponent<Renderer>();
             rend.material = new Material(Shader.Find("Standard"));
             rend.material.color = Color.yellow;
