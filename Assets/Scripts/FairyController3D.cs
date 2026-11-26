@@ -97,6 +97,15 @@ public class FairyController3D : MonoBehaviour
         else if (other.CompareTag("Trap"))
         {
             GameManager.Instance.HitTrap();
+
+            // --- НОВОЕ: Сообщаем TrapSpawner, что туча уничтожена ---
+            TrapSpawner spawner = FindObjectOfType<TrapSpawner>();
+            if (spawner != null)
+            {
+                spawner.OnTrapDestroyed();
+            }
+            // --------------------------------------------------------
+
             Destroy(other.gameObject);
         }
     }

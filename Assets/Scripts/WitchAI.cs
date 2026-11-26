@@ -4,11 +4,14 @@ public class WitchAI : MonoBehaviour
 {
     public Transform fairy;
     public float chaseSpeed = 4f;
-    public float trapCooldown = 5f;
-    public GameObject trapPrefab;
+
+    // Закомментировали переменные, отвечающие за тучи
+    // public float trapCooldown = 5f;
+    // public GameObject trapPrefab;
+
     public PlanetBounds planetBounds;
 
-    private float trapTimer;
+    // private float trapTimer;
 
     void Update()
     {
@@ -36,6 +39,8 @@ public class WitchAI : MonoBehaviour
         transform.position = newPosition;
         transform.up = directionFromCenter;
 
+        // Закомментировали логику спавна туч, теперь это делает TrapSpawner
+        /*
         trapTimer += Time.deltaTime;
         if (trapTimer >= trapCooldown)
         {
@@ -46,6 +51,7 @@ public class WitchAI : MonoBehaviour
                 Instantiate(trapPrefab, trapPos, Quaternion.identity);
             }
         }
+        */
     }
 
     private void OnTriggerEnter(Collider other)
