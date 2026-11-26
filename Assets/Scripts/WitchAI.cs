@@ -17,6 +17,11 @@ public class WitchAI : MonoBehaviour
     public float reactionTime = 0.5f;    // Время "замирания" в состоянии Alert
     public float retreatTime = 2f;       // Сколько времени ведьма отступает
 
+    [Header("Стрельба")]
+    public GameObject spellPrefab;       // Ссылка на префаб заклинания
+    public float shootCooldown = 2f;     // Как часто стреляет (в секундах)
+    private float shootTimer;
+
     private WitchState currentState = WitchState.Patrol;
     private float stateTimer = 0f;
     private Vector3 patrolTarget;
@@ -56,6 +61,14 @@ public class WitchAI : MonoBehaviour
                 if (distanceToFairy < 0.6f) GameManager.Instance.CaughtByWitch();
                 // Если фея убежала слишком далеко - отступаем
                 if (distanceToFairy > forgetRadius) SetState(WitchState.Retreat);
+
+                // Логика стрельбы
+                shootTimer += Time.deltaTime;
+                if (shootTimer >= shootCooldown)
+                {
+                    ShootSpell();
+                    shootTimer = 0f;
+                }
                 break;
 
             case WitchState.Retreat:
@@ -72,7 +85,7 @@ public class WitchAI : MonoBehaviour
         currentState = newState;
         stateTimer = 0f;
 
-        // --- ВИЗУАЛЬНЫЙ ЭФФЕКТ ---
+        // Визуальный эффект
         Renderer rend = GetComponent<Renderer>();
         if (rend != null)
         {
@@ -83,7 +96,6 @@ public class WitchAI : MonoBehaviour
             else
                 rend.material.color = new Color(0.6f, 0.2f, 0.8f); // В патруле - фиолетовая
         }
-        // --------------------------
 
         if (newState == WitchState.Patrol)
         {
@@ -123,6 +135,30 @@ public class WitchAI : MonoBehaviour
         // Летим в противоположную от феи сторону
         Vector3 retreatDir = (transform.position - fairy.position).normalized;
         MoveOnSphere(retreatDir, patrolSpeed);
+    }
+
+    // --- СТРЕЛЬБА ---
+
+    private void ShootSpell()
+    {
+        if (spellPrefab != null && fairy != null)
+        {
+            // Направление от ведьмы к фее
+            Vector3 directionToFairy = (fairy.position - transform.position).normalized;
+
+            // Создаем заклинание чуть впереди ведьмы, чтобы оно не спавнилось внутри нее
+            Vector3 spawnPos = transform.position + directionToFairy * 1f;
+
+            // Создаем шарик
+            GameObject spell = Instantiate(spellPrefab, spawnPos, Quaternion.identity);
+
+            // Настраиваем его направление
+            SpellProjectile spellScript = spell.GetComponent<SpellProjectile>();
+            if (spellScript != null)
+            {
+                spellScript.Setup(directionToFairy);
+            }
+        }
     }
 
     // --- ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ---
