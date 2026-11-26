@@ -1,38 +1,62 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class StarPositioner : MonoBehaviour
 {
     public float planetRadius = 15.8f;
-    public int numberOfStars = 18; // Сколько звезд создать
+    public int numberOfStars = 20;
+    public float heightOffset = 0.5f; // Высота над поверхностью
 
     void Start()
     {
-        // На всякий случай удаляем все старые звезды со сцены
+        // Удаляем старые звезды
         GameObject[] existingStars = GameObject.FindGameObjectsWithTag("Star");
         foreach (GameObject star in existingStars)
         {
             Destroy(star);
         }
 
-        // Создаем новые звезды
+        List<Vector3> usedPositions = new List<Vector3>();
+
         for (int i = 0; i < numberOfStars; i++)
         {
-            // 1. Случайное направление на сфере
-            Vector3 randomDirection = Random.onUnitSphere;
-            Vector3 spawnPosition = randomDirection * planetRadius;
+            Vector3 spawnPosition = Vector3.zero;
+            bool validPosition = false;
+            int attempts = 0;
 
-            // 2. Создаем сферу
+            // Пытаемся найти хорошую точку (не слишком близко к другим)
+            while (!validPosition && attempts < 100)
+            {
+                Vector3 randomDirection = Random.onUnitSphere;
+                spawnPosition = randomDirection * (planetRadius + heightOffset);
+
+                validPosition = true;
+                // Проверяем, чтобы не было ближе 4 метров к другим звездам
+                foreach (Vector3 pos in usedPositions)
+                {
+                    if (Vector3.Distance(spawnPosition, pos) < 4f)
+                    {
+                        validPosition = false;
+                        break;
+                    }
+                }
+                attempts++;
+            }
+
+            usedPositions.Add(spawnPosition);
+
+            // Создаем сферу
             GameObject newStar = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             newStar.name = "GeneratedStar";
 
-            // 3. СРАЗУ СТАВИМ ТЕГ И ТРИГГЕР В КОДЕ (чтобы не забыть)
+            // Тег и триггер
             newStar.tag = "Star";
             SphereCollider col = newStar.GetComponent<SphereCollider>();
             col.isTrigger = true;
 
-            // 4. Настраиваем внешний вид
+            // Настраиваем внешний вид
             newStar.transform.position = spawnPosition;
-            newStar.transform.localScale = new Vector3(1f, 1f, 1f);
+            newStar.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f); // Чуть меньше размер
 
             // Делаем желтый материал
             Renderer rend = newStar.GetComponent<Renderer>();

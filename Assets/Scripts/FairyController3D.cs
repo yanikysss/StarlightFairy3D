@@ -98,13 +98,12 @@ public class FairyController3D : MonoBehaviour
         {
             GameManager.Instance.HitTrap();
 
-            // --- НОВОЕ: Сообщаем TrapSpawner, что туча уничтожена ---
-            TrapSpawner spawner = FindObjectOfType<TrapSpawner>();
+            // ИСПРАВЛЕНО ЗДЕСЬ: FindFirstObjectByType вместо FindObjectOfType
+            TrapSpawner spawner = FindFirstObjectByType<TrapSpawner>();
             if (spawner != null)
             {
                 spawner.OnTrapDestroyed();
             }
-            // --------------------------------------------------------
 
             Destroy(other.gameObject);
         }
