@@ -6,6 +6,9 @@ public class GyroInput : MonoBehaviour
     private UnityEngine.InputSystem.Gyroscope gyro;
     private bool gyroEnabled = false;
 
+    public float GyroYaw { get; private set; } = 0f;
+    [SerializeField] private float sensitivity = 1f;
+
     void Start()
     {
         if (UnityEngine.InputSystem.Gyroscope.current != null)
@@ -13,28 +16,15 @@ public class GyroInput : MonoBehaviour
             InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);
             gyro = UnityEngine.InputSystem.Gyroscope.current;
             gyroEnabled = true;
-            Debug.Log("Гироскоп включен");
-        }
-        else
-        {
-            Debug.Log("Гироскоп не найден (это нормально для ПК)");
         }
     }
 
     void Update()
     {
         if (!gyroEnabled || gyro == null) return;
-
-        // Получаем угловую скорость вращения
         Vector3 angularVelocity = gyro.angularVelocity.ReadValue();
-
-        // Поворачиваем камеру по оси Y
-        float rotationAmount = angularVelocity.y * 50f * Time.deltaTime;
-
-        if (Camera.main != null)
-        {
-            Camera.main.transform.Rotate(0, rotationAmount, 0);
-        }
+        GyroYaw += angularVelocity.y * sensitivity * Time.deltaTime;
+        GyroYaw = Mathf.Clamp(GyroYaw, -45f, 45f);
     }
 
     void OnDestroy()

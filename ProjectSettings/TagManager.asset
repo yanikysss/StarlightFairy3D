@@ -8,6 +8,7 @@ TagManager:
   - Star
   - Trap
   - Tree
+  - Spell
   layers:
   - Default
   - TransparentFX
